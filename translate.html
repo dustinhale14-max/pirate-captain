@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pirate Captain Translator</title>
+
+  <meta property="og:title" content="Pirate Captain Translator" />
+  <meta property="og:type" content="Text" />
+  <meta property="og:url" content="https://dustinhale14-max.github.io/pirate-captain/translate.html" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/dustinhale14-max/pirate-captain/refs/heads/main/2026_12_14_0nx_Kleki.png" />
+
+  <style>
+    :root {
+      --parchment-light: #dfd3ad;
+      --parchment-mid: #cbb888;
+      --parchment-dark: #a68f5d;
+      --charred-edge: #1e1a16;
+      --ink: #241c14;
+      --box-bg: #fcfaf4;
+      --box-border: #5c4d38;
+      --btn-bg: #f3efe4;
+      --btn-hover: #e7dec8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #141210;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 540px;
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(255, 248, 220, 0.45), transparent 55%),
+        radial-gradient(circle at 80% 35%, rgba(145, 118, 68, 0.22), transparent 60%),
+        linear-gradient(180deg, var(--parchment-light) 0%, var(--parchment-mid) 72%, var(--parchment-dark) 92%, #4a3b28 97%, var(--charred-edge) 100%);
+      padding: 28px 26px 46px;
+      box-shadow:
+        inset 0 0 38px rgba(92, 67, 32, 0.35),
+        0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      color: #1d160f;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      font-size: 1.06rem;
+      line-height: 1.48;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-size: 3.15rem;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 7px;
+      padding-bottom: 2px;
+      font-weight: 500;
+      color: #1d160f;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-style: italic;
+      font-size: 1.08rem;
+      margin-bottom: 5px;
+      color: #241b12;
+    }
+
+    textarea {
+      width: 100%;
+      height: 122px;
+      resize: vertical;
+      background-color: var(--box-bg);
+      border: 1px solid var(--box-border);
+      border-radius: 2px;
+      padding: 8px 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: var(--ink);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    textarea:focus {
+      outline: 2px solid rgba(92, 77, 56, 0.45);
+      outline-offset: 1px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0 16px;
+    }
+
+    #translateBtn {
+      background: linear-gradient(180deg, #faf7f0 0%, var(--btn-bg) 100%);
+      border: 1px solid #6e6250;
+      border-radius: 3px;
+      padding: 6px 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      color: #1d1711;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    #translateBtn:hover {
+      background: linear-gradient(180deg, #ffffff 0%, var(--btn-hover) 100%);
+    }
+
+    #translateBtn:active {
+      transform: translateY(1px);
+    }
+
+    .update-note {
+      margin: 26px 0 34px;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      color: #241c14;
+    }
+
+    .nav-links {
+      text-align: center;
+      font-size: 1.04rem;
+      line-height: 1.7;
+      margin-bottom: 26px;
+    }
+
+    .nav-links a {
+      color: #1f1811;
+      text-decoration: underline;
+      margin: 0 4px;
+    }
+
+    .credit {
+      text-align: center;
+      font-size: 0.96rem;
+      color: #221a12;
+      margin-bottom: 8px;
+    }
+
+    .credit a {
+      color: #1f1811;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .page-wrapper {
+        padding: 22px 16px 40px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .intro {
+        font-size: 1rem;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrapper">
+    <h1>The Pirate Captain Translator</h1>
+
+    <p class="intro dropcap">
+      The Pirate Captain Translator attempts to translate English language into something you could say in a drunken pirate brawl or when writing to your pirate penpal. A dictionary of nearly 1300 words and phrases are used, not counting variations on verb tense and plurality, making this translator one of the most comprehensive pirate translators in the world. Even if you don't have need to converse with pirates on a regular basis, this app is invaluable for International Talk Like a Pirate Day, September 19th.
+    </p>
+
+    <div class="field-group">
+      <label for="inputText">English</label>
+      <textarea id="inputText">Hello!</textarea>
+    </div>
+
+    <div class="btn-row">
+      <button id="translateBtn" type="button">Translate</button>
+    </div>
+
+    <div class="field-group">
+      <label for="outputText">Pirate</label>
+      <textarea id="outputText" readonly aria-live="polite">Ahoy!</textarea>
+    </div>
+
+    <p class="update-note">
+      2024-06-16 &ndash; Improved!!! New translations and better rules have been added, including adding matching pirate nicknames to recognized names. Remarkably, the Pirate translator outdoes standard bots in translations with more and more varied word substitutions. The robot overlords will eventually win out, but not today!
+    </p>
+
+    <nav class="nav-links" aria-label="Site navigation">
+      <div>
+        <a href="index.html">[Home]</a>
+        <a href="insult.html">[Insult]</a>
+        <a href="#">[Translate]</a>
+        <a href="#api">[API]</a>
+      </div>
+      <div>
+        <a href="#store">[Store]</a>
+        <a href="other.html">[Other]</a>
+        <a href="about.html">[About]</a>
+      </div>
+    </nav>
+
+    <footer class="credit">
+      Pirate Captain Translator &mdash; <a href="https://dustinhale14-max.github.io/pirate-captain/">Sail Home</a>
+    </footer>
+  </main>
+
+  <script>
+    var jsonData = {
+      "phrases1": "get down\nkeep a lookout\na lookout\non lookout\nopen ocean\nrise and shine\nstart working\ndirty dog\nland ahead\nwe hit land\ni spy land\ni see land\ni see\nwhat do you see\npretty girl\nwhat's up\nblackbeard's ship\ncaptain jack sparrow's ship\njack sparrow's ship\nget cracking\nslave-trader\nslave trader\nlock them\nleft side\nright side\npirate flag\nisla demuerta\nwatered down rum\non top of\non top\nshut the door\nclose the door\nshut your trap\nbrace for the storm\nwork harder\nwork hard\nbed time\nrise\ni like turtles\nthe cake is a lie\ncake is a lie\nwaterspout\nhurricane\nturn left\nturn right\nfull speed ahead\nfull speed\nfull sail\ngo faster\nwork faster\ntry harder\nboom\ni like pie\nright now\npilot biscuit\npilot bread\nthe us\nthe usa\nus of a\nu.s.\nu.s.a.\nu.s.a\nhow about you\nwill you join us\nthat is true\nthat's true\nthis translator is for translating english to pirate speak and vice versa, and talking like a pirate as pirates do\ntype any\nyou're a wizard, harry\nyou're a pirate, harry\nwere drunk\nwas drunk\nfaster\nslow down\nstop in the name of the law\nwhy don't you join us\nme, myself, and i\nme myself and i\nmeans no\nyou know what they say\nkeep calm and drink rum\npirate's water\ni used to be\nan adventurer\nbut then\ni took an arrow\nin the knee\nto the knee\nschultz\nsup guys\nthe year\nas close as possible\nheingel von hoongul\nnisnet\nmaskworth\nhave you\npeople in glass houses shouldn't throw stones\nyou are a pirate\nam not\nare not\nare typed\nas pirates do\nclose as possible\nas soon as possible\nbe quiet\nbe typed\nbeen typed\nbeing typed\nblack flag\nbuddies! use\nyes captain jack sparrow\nyes, captain jack sparrow\ncaptain jack sparrow\ndeep sea\ndid not\nfire in the hole\nget drunk\nget intoxicated\nget out\ngo away\ngot drunk\ngot intoxicated\nhad typed\nhas been\nhas not typed\nhas typed\nhasn't typed\nhave not typed\nhave typed\nhaven't typed\nhe's not\ni am clueless\ni am disinclined to acquiesce to your request\ni am rich\ni don't know\ni have no clue\ni have no idea\ni will get right on that\ni'll get right on that\ni'm clueless\ni'm disinclined to acquiesce to your request\ni'm not\ni'm rich\ni like\nis not\nis typed\nit's not\njack sparrow\njoin us\nlike you\nlingo jam\nmy pet bird\nmy pet birds\nno rum\noh no\npirate language\npirate speak\npirate talk\nsea bottom\nshe's not\nship biscuit\nship biscuits\nshut up\nshut your mouth\nsick dog\nsick dogs\nskull and crossbones\ntalk like a pirate day\ntalk like a pirate\ntalked like a pirate\ntalking like a pirate\ntalks like a pirate\ntalk nonsense\ntalked nonsense\ntalking nonsense\ntalks nonsense\nthat is\nthat translator\nthe french\nthe left\nthe other way around\nthe right\nthe world! otherwise\nthe world\nthese are\nthese translators\nthey're not\nthis is the exact location\nthis is the precise location\nthis is\nthis translator\nthose translators\ntime for bed\nunited states of america\nunited states\nup here\nup on\nup the\nup there\nvice versa\nvideo game\nvideo games\ngame\ngames\nwake up\nwakes up\nwaking up\nwas not typed\nwas typed\nwasn't typed\nhit land\nwe're not\nwere not typed\nwere typed\nweren't typed\nwhat the frick\nwhat the fudge\nwhat the hell\nwhat the hll\nwhat the heck\nwhat the hck\nwhat the fuck\nwhat the fck\nwhat the fk\nwhat the hck\nwhat the hl\nwill be\nwoke up\nwoken up\nyes captain\nyes, captain\nyou're welcome\ni'm\nbrother\nbrothers\nman\nmen\nget up\ngets up\ngot up\ngetting up\ngotten up\nthere it is\nthere we go\nhere it is\nhere we go\nbottom of the sea\nbottom of the ocean",
+      "phrases2": "brace\nkeep a lookout\na lookout\non th' Crow's Nest\nhigh seas\nget up on deck, ye scurvy dog\nscrub th' deck\nfilthy dog\nland ahoy\nland ho\nth' gulls fly true, land ho\nth' gulls fly true, land ho\nI spy\nwhat be that ye spy\nbonnie lass\nwhat be th' matter 'bout ye\nThe Queen Anne's Revenge\nThe Black Pearl\nThe Pearl\nscrub the deck\nslaver\nslaver\nlock 'em\nport side\nstarboard side\nskull an' crossbones\nth' island th' ne'er be found unless ye already know where it be\ngrog\natop\natop\nshut the hatch\nclose the hatch\nbatten down yer hatches, matey\nbatten down th' hatches\nput yer back into it, lads\nskip to it, lads\nlights out\nget up on deck\nI be likin' sea turtles, 'ow 'bout ye?\nthar be no rum in that cake, arr\nthat cake be nonexistent, aye\nwaterspout, thar she blows\nStormy seas ahead, typhoon rollin' in, thar she blows, brace fer impact, we've nay met th' eye o' th' 'urricane yet!\nturn t' port\nturn t' starboard\nfull sail ahead, all sail, rammin' speed\nlet loose all sails\nloose all, lads\ngive it more speed, catch some wind, lads\nsnap to it, lads, look alive\ngive it all ye got, laddie\nthar she blows, blast away\nI be likin' apple pie meself, 'ow 'bout ye?\nas we speak\n'ardtrack\n'ardtack\nTortuga\nTortuga\nTortuga\nth' New World\nth' New World\nTortuga\n'ow 'bout ye\nWill ye sign on, lad?\nAye, that be true, matey.\nAye.\nArr, this device be fer translatin' words from normal English t' gentleman o' fortune blabber an' th' reverse, an' blabberin' on like a gentleman o' fortune as we gentlemen o' fortune do.\nWrite any\nYe be a gentleman o' fortune, matey\nYe be one o' us, matey\nwere three sheets t' th' wind\nwas three sheets t' th' wind\nmore speed, catch some wind, lads\n'aul in th' studsails, mainsails, all sails\nAvast, ye scurvy dog, an' face me blade\nwhy nay join us, ye seadogs\nMe, meself, an' me eye\nMe, meself, an' me eye\nI be nay ready t' agree t' yer offer\nye know wha' th' crew aft in Tortuga might say\nkeep it cool, lads, an' keep fillin' yer gob wit' our water, mates\ngentleman o' fortune's water\nI was once\na privateer\nbut it was then that\na musketball struck\nme in th' eye an' pierced me skull. Worn a patch e'er since.\nme in th' eye an' pierced me skull. Worn a patch e'er since. Mind ye, I took th' musketball in th' 'ead nay t' th' 'ead.\nI spy nothin'\nWha' be th' matter, lads?\nth' Year o' Our Cap'n\nnear spot on\nth' Flyin' Dutchman\ntroublemaker\nbard\n'ave ye\nShut yer gob, ye bilge rat.\nye be a gentleman o' fortune, free t' do wha' 'e pleases\nain't\nain't\nbe written\nas we gentlemen o' fortune do\nnear spot on\nsoon as possible, snap t' it, lads\nspeak no more\nbe written\nbeen written\nbein' written\nJolly Roger\nmaties! Use\naye aye, Cap'n Jack Sparrow\naye aye, Cap'n Jack Sparrow\nCap'n Jack Sparrow\nth' depths\ndid nay\nthar she blows\nye be three sheets t' th' wind\nye be three sheets t' th' wind\nbe gone, ye filthy dog\noff wit' ye\nwent three sheets t' th' wind\nwent three sheets t' th' wind\n'ad written\nbeen\n'as nay written\n'as written\n'asn't written\n'ave nay written\n'ave written\n'aven't written\n'e ain't\nI 'aven't th' slightest idea, laddie\nno\nme 'olds be burstin' wit' swag, matey\nI 'aven't th' slightest idea, laddie\nI 'aven't th' slightest idea, laddie\nI 'aven't th' slightest idea, laddie\naye aye\naye aye\nI 'aven't th' slightest idea, laddie\nno\nI ain't\nme 'olds be burstin' wit' swag, matey\nI be likin'\nain't\nbe written\nit ain't\n*CAPTAIN* Jack Sparrow\nWill ye sign on, lads?\nsuch as yerself\nlinguistic fruit preserves\nme parrot\nme parrots\nWhy's th' rum gone?\nshiver me timbers\ngentleman o' fortune blabber\ngentleman o' fortune speak\ngentleman o' fortune blabber\nDavy Jones' Locker\nshe ain't\n'ardtack\n'ardtacks\nflay yer shriveled tongue\nbatten down yer 'atch, matey\nscurvy dog\nscurvy dogs\n☠️\nBlabber on Like a Gentleman o' fortune Day\nblabber on like a gentleman o' fortune\nblabbered on like a gentleman o' fortune\nblabberin' on like a gentleman o' fortune\nblabbers on like a gentleman o' fortune\nblabber bilge\nblabbered bilge\nblabberin' bilge\nblabbers bilge\nthat be\nthat translatin' device\nparley\nport\nth' reverse\nstarboard\nth' seven seas! Otherwise\nth' seven seas\nthese be\nthese translatin' devices\nthey ain't\nX marks th' spot\nX marks th' spot\nthis be\nthis translatin' device\nthem translatin' devices\nlights out\nTortuga\nTortuga\nt' th' sky 'ere\nt' th' sky on\nt' th' sky th'\nt' th' sky that\nth' reverse\nseafarin' voyage\nseafarin' voyages\nseafarin' voyage\nseafarin' voyages\nget t' th' sky on deck\ngets t' th' sky on deck\ngettin' t' th' sky on deck\nbeen nay written\nbeen written\nbeen nay written\nland 'o\nwe ain't\nwas nay written\nwas written\nwasn't written\nblimey\nblimey\nblimey\nblimey\nblimey\nblimey\nblimey\nblimey\nblimey\nblimey\nblimey\nbe\ngot t' th' sky on deck\ngotten t' th' sky on deck\naye aye, Cap'n\naye aye, Cap'n\nye be welcome\nI be\nhearty\nhearties\nscallywag\nscallywags\nget up on deck\ngets up on deck\ngot up on deck\ngetting up on deck\ngotten up on deck\nthar she blows\nthar she blows\nthar she blows\nthar she blows\nDavy Jones' Locker\nDavy Jones' Locker",
+      "words1": "armistice\nbank\nbartender\nbehold\nceasefire\ncessation of hostilities\ncome to terms\nconference\ndarling\ndeposit\nduper\nfood\ngalleon\nhack\nhacked\nhacker\nhandgun\ninebriated\njail\njuke\njuked\njuker\nlately\nleave\nliquid\nmisinformed\nmisinformer\nnegotiate\nnegotiation\npickpocket\nplane\nprison\nrifle\nhiya\npirating\npar\nparsley\nparsnip\ndoritos\nshipbiscuit\nbiscuit\nbread\ndriver\nwhew\nphew\nsometimes\ndinosaur\ndinosaurs\nsemi-related\nshortsword\nroyal navy\ntortuga\ngroup\nband\ncommunity\nfriendy\nconspiracy\nconspirator\ngossip\ngossiper\nwhole\nspeccadorian\nspeccador\nasap\nsup\nration\nrations\nloudmouth\ncaduran\nacquiesce\nacquiesced\nacquiesces\nacquiescing\nam\nand\nare\naren't\nargh\nattention\nback\nbar-maid\nbar-maids\nbarmaid\nbarmaids\nbedtime\nbest\nbetter\nbinocular\nbinoculars\nblack flag\nboy\nboys\nbro\nbros\nbud\nbuddies\nbuddy\nbuds\nbullet\nbullets\nbum\nbums\nbutt\nbutts\nbye\ncaptain\ncar\ncars\ncease\ncrazier\ncraziest\ncrazy\ndafuq\ndamn\ndeceive\ndeceived\ndeceives\ndeceiving\ndidn't\ndirtier\ndirtiest\ndirty\ndisinclined\ndrunk\ndude\ndudes\ndudette\ndudettes\ndumb\ndumber\ndumbest\ndupe\nduped\ndupes\nduping\nenglish\never\nexplode\nexploded\nexplodes\nexploding\nexplosion\nexplosions\neye\neyes\neyeglasses\neyepatch\neyepatches\nfat\nfor\nforever\nforevermore\nfriend\nfriends\nfront\nfunnier\nfunniest\nfunny\ngirl\ngirls\nglasses\ngonna\ngood\ngoodbye\ngreat\ngreater\ngreatest\ngunpowder\nguy\nguys\nha\nhaha\nhalt\nhand\nhands\nhe's\nhello\nhey\nhi\nhook\nhooks\nhow's\nhowdy\ni\nidiot\nidiots\nintoxicated\nis\nisn't\nit's\njourney\njourneys\nknife\nknives\nlandlover\nlandlovers\nlover\nlovers\nmath\nmathematic\nmathematics\nmonster\nmonsters\nmy\nmyself\nnever\nof\nover\npal\npals\npar\npirate\npirates\nplane\nplanes\npresident\npresidents\nrascal\nrascals\nrar\nrarr\nrawr\nrequest\nrequested\nrequesting\nrequests\nsank\nseen\nshe's\nsink\nsinking\nsinks\nsong\nsongs\nsteal\nstealing\nsteals\nstole\nstolen\nstop\nsunk\ntaking\ntake a nap\ntakes a nap\ntaken a nap\ntaking a nap\ntalk\ntalked\ntalking\ntelescope\ntelescopes\nthat's\nthat\nthe\nthere's\nthere\nthese\nthey're\nthis\nthose\ntook a nap\ntranslator\ntranslators\ntreasure\ntrick\ntricked\ntricking\ntricks\ntype\ntyped\ntypes\ntyping\nUSA\nup\nwas\nwe're\nwelcome\nwere\nwhat's\nwhen's\nwhere's\nwho's\nwhy's\nwow\nya\nyeah\nyes\nyou're\nyou\nyour\nyours\nyourself\nyourselves\nto\nwith\njust\nbird\nbirds\nnot\nmister\nmr\nmisses\nmrs\nms\naw\naww\nah\nahh\noh\nhooray\nyay\ndoor\ndoors\nwoman\nwomen\naah\ndie\ndead\nking\nscream\nscreams\nscreamed\nscreaming\ncry\ncries\ncried\ncrying\nsob\nsobs\nsobbed\nsobbing\nyell\nyells\nyelled\nyelling\nhell\ndamning\ndamnin'\nlaw\nlaws\nflag\nflags\ngraveyard\ncemetery\namerica\nlingojam\ndon't\narrgh\nwtf\nwth\nwhat\ncow\ncows\npig\npigs\nbitch\nbitches\ndevil\nsatan\nlol",
+      "words2": "parley\n'old\nbarkeep\navast\nparley\nparley\nparley\nparley\nbeauty\n'old\n'ornswoggler\ngrub\nman-o'-war\n'ornswoggle\n'ornswoggled\n'ornswoggler\n'andcannon\nthree sheets t' th' wind\nbrig\n'ornswoggle\n'ornswoggled\n'ornswoggler\nas o' late\nset sail\ngrog\n'ornswoggled\n'ornswoggler an' lyin' write\nparley\nparley\npilfer\nboat\nbrig\nmusket\nAhoy-arr\nbooty 'untin'\nparley\nparley\nparley\n'ardtack\n'ardtack\n'ardtack\n'ardtack\n'elmsman\nYe near gave me a fright, laddie.\nYe near gave me a fright, laddie.\noftentimes\nreptile\nreptiles\n'alf-related\ncutlass\nRoyal Navy\nTortuga\ncrew\ncrew\ncrew\nThat nay be a word, matey.\nmutiny\nmutineer\nmutiny\nmutineer\n'ole\nthem who 'ail from Speccador\nSpeccador\nsoon as possible, snap t' it, lads\nWha' be th' matter\n'ardtack\ngrub\ngobshite\nthem who 'ail from Speccador\nagree\nagreed\nagrees\nagreein'\nbe\nan'\nbe\nain't\narrr\navast\naft\nwench\nwenches\nwench\nwenches\nlights out\njolliest\njollier\nspyglass\nspyglass\njolly roger\nlad\nlads\nbucko\nbuckos\nmate\nmateys\nmatey\nmates\nmusketball\nmusketballs\nbooty\nbooties\nbooty\nbooties\nbe off, then\nCap'n\ncart\ncarts\navast\ndafter\ndaftest\ndaft\nblimey\nblimey to th' depth\nhornswoggle\nhornswoggled\nhornswoggles\nhornswogglin'\ndid nay\nfilthier\nfilthiest\nfilthy\nnot ready\nthree sheets to th' wind\nmate\nmates\nprincess\nprincesses\nfoolish\nmore foolish\nmost foolish\nhornswoggle\nhornswoggled\nhornswoggles\nhornswogglin'\nEnglish\ne'er\nerupt into flame, thar she blows\nerupted into flame, thar she blows\nerupts into flame, thar she blows\nerupting into flame, thar she blows\nrocketing firebomb, thar she blows\nrocketing firebombs, thar she blows\ngood eye\ngood eyes\nspecs\nbad eye\nbad eyes\nblubber\nfer\nfere'er\nfere'ermore\nmate\nmates\nfore\njollier\njolliest\njolly\nlass\nlasses\nspecs\nfixin' to\njolly\nfarewell\njolly\njollier\njolliest\nshot\nscurvy dog\nscurvy dogs\nharr\nharharr\navast\ngood hand\ngood hands\n'e be\nahoy\nahoy\nahoy\nbad hand\nbad hands\nhow be\nahoy\nI\nbilge rat\nbilge rats\nthree sheets to th' wind\nbe\nain't\nit be\nvoyage\nvoyages\ndagger\ndaggers\nlandlubber\nlandlubbers\nlubber\nlubbers\nmaths\nmaths\nmaths\nfoul beast\nfoul beasts\nme\nmeself\nne'er\no'\no'er\nmate\nmates\nparley\ngentleman o' fortune\ngentlemen o' fortune\nboat\nboats\ngovernor\ngovernors\nscallywag\nscallywags\narr, that be a .zip file\narr\narr\noffer\noffered\noffering\noffers\nwent down to Davy Jones' Locker\nspied\nshe be\ntake in water\ntakin' in water\ntakes in water\nsea shanty\nsea shanties\nplunder\nplunderin'\nplunders\nplundered\nplundered\navast\ngone down to Davy Jones' Locker\ngrabbin'\ntake a caulk\ntakes a caulk\ntaken a caulk\ntaking a caulk\nblabber\nblabbered\nblabberin'\nspyglass\nspyglasses\nthat be\nthat there\nth'\nthar be\nthar\nthese 'ere\nthey be\nthis 'ere\nthem\ntook a caulk\ndevice o' translation\ndevices o' translation\nbooty\nhornswoggle\nhornswoggled\nhornswogglin'\nhornswoggles\nwrite\nwrote\nwrites\nwritin'\nTortuga\nto th' sky\nbeen\nwe be\nye be welcome\nwas\nwhat be\nwhen be\nwhere be\nwho be\nwhy be\nshiver me timbers\nyarr\nyarr\naye\nye be\nye\nyer\nyers\nyerself\nyerselves\nt'\nwit'\njus'\nparrot\nparrots\nnay\nCap'n\nCap'n\nMistress\nMistress\nMistress\narr\narrr\narr\narrr\narr\nyarrr\nyarrr\nhatch\nhatches\nwench\nwenches\narrr\nvisit Davy Jones' Locker\npoxed\nCap'n\nbellow\nbellows\nbellowed\nbellowing\nbawl\nbawls\nbawled\nbawling\nbawl\nbawls\nbawled\nbawling\nbellows\nbellows\nbellowed\nbellowing\nDavy Jones' Locker\nblarney\nblarney\ncode\ncodes\nJolly Roger\nJolly Rogers\nDavy Jones' Locker\nDavy Jones' Locker\nthe New World\nlinguistic fruit preserves\ndern't\narrr\nblimey\nblimey\nwha'\nmanatee\nmanatee\nhog\nswine\ncur\ncurs\nDavy Jones\nDavy Jones\nI find that mildly amusin', lad",
+      "intraword1": "",
+      "intraword2": "",
+      "prefixes1": "h\nsemi-",
+      "prefixes2": "'\nhalf-",
+      "suffixes1": "ing",
+      "suffixes2": "in'",
+      "regex1": "",
+      "regex2": "",
+      "rev_regex1": "",
+      "rev_regex2": "",
+      "ordering1": "",
+      "ordering2": ""
+    };
+
+    // SPLIT INTO ARRAYS
+    var phrases1  = jsonData.phrases1.split("\n");
+    var phrases2  = jsonData.phrases2.split("\n");
+    var words1    = jsonData.words1.split("\n");
+    var words2    = jsonData.words2.split("\n");
+    var prefixes1 = jsonData.prefixes1.split("\n");
+    var prefixes2 = jsonData.prefixes2.split("\n");
+    var suffixes1 = jsonData.suffixes1.split("\n");
+    var suffixes2 = jsonData.suffixes2.split("\n");
+
+    // ESCAPE REGEX
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // TRANSLATION FUNCTION
+    function translate(text) {
+      var result = text.toLowerCase();
+
+      // Whole-phrase replacements
+      phrases1.forEach(function(src, i) {
+        if (!src) return;
+        var pat = new RegExp('\\b' + escapeRegExp(src) + '\\b', 'g');
+        result = result.replace(pat, phrases2[i]);
+      });
+
+      // Whole-word replacements
+      words1.forEach(function(src, i) {
+        if (!src) return;
+        var pat = new RegExp('\\b' + escapeRegExp(src) + '\\b', 'g');
+        result = result.replace(pat, words2[i]);
+      });
+
+      // Prefix replacements
+      prefixes1.forEach(function(src, i) {
+        if (!src) return;
+        var pat = new RegExp('\\b' + escapeRegExp(src), 'g');
+        result = result.replace(pat, prefixes2[i]);
+      });
+
+      // Suffix replacements
+      suffixes1.forEach(function(src, i) {
+        if (!src) return;
+        var pat = new RegExp(escapeRegExp(src) + '\\b', 'g');
+        result = result.replace(pat, suffixes2[i]);
+      });
+
+      return result;
+    }
+
+    var EMPTY_MESSAGE = "Avast! The Pirate Translator be pumpin' the bilge. 'twill be hoistin' its sails again soon.";
+    var translateTimer = null;
+
+    // BUTTON WIRING
+    document.getElementById('translateBtn').addEventListener('click', function() {
+      var input = document.getElementById('inputText').value;
+      var outputEl = document.getElementById('outputText');
+      var delay = navigator.onLine ? 500 : 1000;
+
+      if (translateTimer) {
+        clearTimeout(translateTimer);
+      }
+
+      outputEl.value = "Translating...";
+
+      translateTimer = setTimeout(function() {
+        if (input.trim() === "") {
+          outputEl.value = EMPTY_MESSAGE;
+        } else {
+          outputEl.value = translate(input);
+        }
+      }, delay);
+    });
+
+    function quickSample(sampleText) {
+      document.getElementById('inputText').value = sampleText;
+      document.getElementById('translateBtn').click();
+    }
+  </script>
+</body>
+</html>
