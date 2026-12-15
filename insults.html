@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta property="og:title" content="Pirate Captain Insult Generator" />
+  <meta property="og:type" content="Text" />
+  <meta property="og:url" content="https://dustinhale14-max.github.io/pirate-captain/insults.html" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/dustinhale14-max/pirate-captain/refs/heads/main/2026_12_14_0nx_Kleki.png" />
+  <title>Pirate Captain Insult Generator</title>
+
+  <style>
+    :root {
+      --parchment-light: #dfd3ad;
+      --parchment-mid: #cbb888;
+      --parchment-dark: #a68f5d;
+      --charred-edge: #1e1a16;
+      --ink: #241c14;
+      --box-bg: #fcfaf4;
+      --box-border: #5c4d38;
+      --btn-bg: #f3efe4;
+      --btn-hover: #e7dec8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #141210;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 540px;
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(255, 248, 220, 0.45), transparent 55%),
+        radial-gradient(circle at 80% 35%, rgba(145, 118, 68, 0.22), transparent 60%),
+        linear-gradient(180deg, var(--parchment-light) 0%, var(--parchment-mid) 72%, var(--parchment-dark) 92%, #4a3b28 97%, var(--charred-edge) 100%);
+      padding: 28px 26px 46px;
+      box-shadow:
+        inset 0 0 38px rgba(92, 67, 32, 0.35),
+        0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      color: #1d160f;
+    }
+
+    .intro {
+      margin: 0 0 22px;
+      font-size: 1.06rem;
+      line-height: 1.48;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-size: 3.15rem;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 7px;
+      padding-bottom: 2px;
+      font-weight: 500;
+      color: #1d160f;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      margin: 14px 0 12px;
+    }
+
+    #insultBtn {
+      background: linear-gradient(180deg, #faf7f0 0%, var(--btn-bg) 100%);
+      border: 1px solid #6e6250;
+      border-radius: 3px;
+      padding: 6px 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      color: #1d1711;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    #insultBtn:hover {
+      background: linear-gradient(180deg, #ffffff 0%, var(--btn-hover) 100%);
+    }
+
+    #insultBtn:active {
+      transform: translateY(1px);
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 122px;
+      resize: vertical;
+      background-color: var(--box-bg);
+      border: 1px solid var(--box-border);
+      border-radius: 2px;
+      padding: 8px 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: var(--ink);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    textarea:focus {
+      outline: 2px solid rgba(92, 77, 56, 0.45);
+      outline-offset: 1px;
+    }
+
+    .update-note {
+      margin: 24px 0 32px;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      color: #241c14;
+    }
+
+    .nav-links {
+      text-align: center;
+      font-size: 1.04rem;
+      line-height: 1.7;
+      margin-bottom: 26px;
+    }
+
+    .nav-links a {
+      color: #1f1811;
+      text-decoration: underline;
+      margin: 0 4px;
+    }
+
+    .credit {
+      text-align: center;
+      font-size: 0.96rem;
+      color: #221a12;
+      margin-bottom: 8px;
+    }
+
+    .credit a {
+      color: #1f1811;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .page-wrapper {
+        padding: 22px 16px 40px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .intro {
+        font-size: 1rem;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrapper">
+    <h1>Pirate Insult Generator</h1>
+
+    <p class="intro dropcap">
+      The Pirate Insult Generator assembles full piratey sounding insults by randomly selecting threats, insults, adjectives, nouns, and exclamations from a variety of lists. The end result is usually a long-winded insult you might yell at a pirate in the heat of battle or during a duel. If you don't have much occasion to battle pirates, you could just try them out on friends, coworkers, and random strangers. Hopefully, they will be less likely to run you through with a sword.
+    </p>
+
+    <div class="btn-row">
+      <button id="insultBtn" type="button">Insult!</button>
+    </div>
+
+    <div class="field-group">
+      <textarea id="insultOutput" aria-label="Generated pirate insult" readonly aria-live="polite">Arggh!</textarea>
+    </div>
+
+    <p class="update-note">
+      2024-06-16 &ndash; Improved!!! 43% more exclamations, 33% more insulting adjectives, 29% more nouns, and a mighty 53% more base insults means you can insult like a pirate until the manatees (cows of the sea) come home!
+    </p>
+
+    <nav class="nav-links" aria-label="Site navigation">
+      <div>
+        <a href="index.html">[Home]</a>
+        <a href="insult.html">[Insult]</a>
+        <a href="translate.html">[Translate]</a>
+        <a href="#api">[API]</a>
+      </div>
+      <div>
+        <a href="#store">[Store]</a>
+        <a href="other.html">[Other]</a>
+        <a href="about.html">[About]</a>
+      </div>
+    </nav>
+
+    <footer class="credit">
+      Pirate Captain Insults and Translations &mdash; <a href="https://dustinhale14-max.github.io/pirate-captain/">Sail Home</a>
+    </footer>
+  </main>
+
+  <script>
+    const list1 = [
+      "Ye be walkin' the plank",
+      "I'll skewer yer gizzard",
+      "Yer mother was a bilge rat an' yer father smelt of grog",
+      "It's the locker for ye",
+      "Ye fight like a cow",
+      "If ugliness were a crime, ye'd be the most wanted pirate in the world",
+      "Yer ship has more holes than a sponge",
+      "I'll use yer beard to swap the poop deck",
+      "May yer compass always point ye astray",
+      "May the sun scorch ye and the rain drown ye",
+      "I'll eat yer parrot an' drink yer rum",
+      "May the sea take ye and never return ye",
+      "I'll giv' ye no quarter",
+      "Ye smell like a beached whale",
+      "Ye'll meet the rope's end for that",
+      "If brains were cannonballs, ye'd be firing blanks",
+      "We'll feed ye to the sharks",
+      "May yer rum turn to vinegar",
+      "If brains were treasure, ye'd be poorer than a bilge rat in a shipwreck",
+      "Ye couldn't woo a bucket",
+      "I'll cut out yer tongue an' feed it t' the sharks",
+      "If stupidity were gold, ye'd be the richest pirate on the seven seas",
+      "Ye've got the brains of a jellyfish and the looks of a sea cucumber",
+      "We'll hang ye by the gibbet",
+      "May ye be forever lost at sea",
+      "May ye be cursed to swab the decks for eternity",
+      "'Tis not enough rum in the world to make yer face look good, even to a one-eyed pirate",
+      "I'll gut ye bow to stern",
+      "Ye're so ugly, even the tide wouldn't take ye out",
+      "I'll hang ye by yer ears 'til ye rot",
+      "Yer mother be so fat, she be falling off both sides of yer ship",
+      "I'll send ye to Davy Jones",
+      "Me parrot has a smaller nose than ye",
+      "I'll reduce yer ship to rubble",
+      "'Tis the Black Spot for ye",
+      "Ye be as witty as a drunken parrot",
+      "Blimey! 'Tis a sea monster! Oh. 'Tis ye",
+      "Ye smell of fish an' swine",
+      "I'll dance the hornpipe o'er yer grave",
+      "Ye've got a face only a mother could love, and even she turned pirate to escape it",
+      "Ye couldn't find the bottom of a ship",
+      "I'll use yer pegleg fer firewood",
+      "Ye're as welcome as a storm at sea and twice as troublesome",
+      "Yer breath smells like ye've been drinkin' from the head",
+      "Ye're as useful as a rudder on a rowboat",
+      "Swab the decks",
+      "Thar be seven seas, like the number o' teeth ye has",
+      "Yer face be enough to scare a kraken",
+      "We'll rip an' burn yer Jolly Roger",
+      "Ye're as smart as a barrel of bilge",
+      "Be that a galleon! No. It be yer mother",
+      "Ye couldn't navigate yer way out of a bathtub",
+      "Yer nothin' but a barnacle stuck to the stern of a garbage scow",
+      "May ye be cursed with a leaky hull",
+      "Yer mother be a strumpet an' yer father be a scalawag",
+      "Enough wit' yer bilge",
+      "Ye'll not get me treasure",
+      "May ye be marooned on a barren isle",
+      "I'll nail yer gizzard to the mast",
+      "I'll skewer yer gizzard",
+      "Me parrot be smarter than ye",
+      "Yer breath be deadlier than yer sword",
+      "I'll plunder yer coffer",
+      "I'd hang ye from a yardarm, but ye'd break the mast",
+      "If brains were wind, ye'd be a dead clam",
+      "May ye be cursed with eternal seasickness",
+      "Ye couldn't find the pointy end of yer sword",
+      "Ye've got the grace of a drunken octopus and the charm of a sea slug",
+      "Dance wit' Jack Ketch",
+      "Ye don' need a sword. Yer face be deadlier by far",
+      "Dead men tell no tales",
+      "May ye be haunted by the ghosts of dead men",
+      "I'm more scared of the parrot on me shoulder than ye",
+      "May ye be cursed with a thousand storms"
+    ];
+
+    const list2 = [
+      "mangy",
+      "feckless",
+      "daft",
+      "parrot-thievin'",
+      "knee-knockin'",
+      "barnacle-breathed",
+      "scurvy-ridden",
+      "grog-guzzlin'",
+      "scabby",
+      "nasty",
+      "grog-shy",
+      "bloomin'",
+      "festerin'",
+      "bloomin'",
+      "foul-smellin'",
+      "craven",
+      "pestilent",
+      "back-stabbin'",
+      "grog-swillin'",
+      "scrappy",
+      "fish-eyed",
+      "worthless",
+      "salty",
+      "pitful",
+      "black-spotted",
+      "pox-faced",
+      "poxy",
+      "lyin'",
+      "vile",
+      "ghastly",
+      "ghostly",
+      "foul",
+      "lice-infested",
+      "scabrous",
+      "cheatin'",
+      "squiffy",
+      "lily-livered",
+      "yellow-bellied",
+      "barnacle-brained",
+      "sorry",
+      "damnable",
+      "barnacle-encrusted",
+      "natterin'",
+      "useless",
+      "scallywagging"
+    ];
+
+    const list3 = [...list2];
+
+    const list4 = [
+      "codfish",
+      "cod",
+      "bilge rat",
+      "scallywag",
+      "scalawag",
+      "parrot",
+      "idiot",
+      "rascal",
+      "codpiece",
+      "whelp",
+      "stowaway",
+      "buffon",
+      "sea snake",
+      "swindler",
+      "hornswoggler",
+      "poltroon",
+      "dullard",
+      "rogue",
+      "halfwit",
+      "mongrel",
+      "blowfish",
+      "landlubber",
+      "cur",
+      "clod",
+      "sea slug",
+      "swindler",
+      "sea urchin"
+    ];
+
+    const list5 = [
+      "Blow me down!",
+      "Garr!",
+      "Strike yer colors!",
+      "Splice the mainbrace!",
+      "Arrr!",
+      "Curse ye!",
+      "Heace ho",
+      "Swab the poop deck!",
+      "Blast ye!",
+      "Blimey!",
+      "Land ho!",
+      "Blistering barnacles!",
+      "To the depths with ye!",
+      "Where's the grog?!",
+      "Batten down the hatches!",
+      "Ahoy!",
+      "Avast!",
+      "Yo ho ho an' a bottle o' rum!",
+      "Hoist the Jolly Roger",
+      "Walk the gangplank!",
+      "Walk the plank!",
+      "By the beard o' Poseidon!",
+      "Gangway!",
+      "Sink me!",
+      "Shiver me timbers!",
+      "Weigh anchor!",
+      "Thar she blows!",
+      "Yarr!",
+      "To the brig with ye!",
+      "Great Neptune's ghost!",
+      "Hoist the anchor!",
+      "Hoist the mainsail!",
+      "Scuttle me ship!"
+    ];
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function generateInsult() {
+      const part1 = pickRandom(list1);
+      const part2 = pickRandom(list2);
+      const part3 = pickRandom(list3);
+      const part4 = pickRandom(list4);
+      const part5 = pickRandom(list5);
+      return `${part1}, ye ${part2}, ${part3} ${part4}! ... ${part5}`;
+    }
+
+    let insultTimer = null;
+    const insultBtn = document.getElementById("insultBtn");
+    const insultOutput = document.getElementById("insultOutput");
+
+    insultBtn.addEventListener("click", function () {
+      const delay = navigator.onLine ? 500 : 1000;
+
+      if (insultTimer) {
+        clearTimeout(insultTimer);
+      }
+
+      insultOutput.value = "Thinking...";
+
+      insultTimer = setTimeout(function () {
+        insultOutput.value = generateInsult();
+      }, delay);
+    });
+  </script>
+</body>
+</html>
