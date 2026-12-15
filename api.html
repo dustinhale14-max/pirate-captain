@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pirate Captain Insults and Translations</title>
+
+  <meta property="og:title" content="Pirate Captain Insults and Translations" />
+  <meta property="og:type" content="Text" />
+  <meta property="og:url" content="https://dustinhale14-max.github.io/pirate-captain/api.html" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/dustinhale14-max/pirate-captain/refs/heads/main/2026_12_14_0nx_Kleki.png" />
+
+  <style>
+    :root {
+      --parchment-light: #dfd3ad;
+      --parchment-mid: #cbb888;
+      --parchment-dark: #a68f5d;
+      --charred-edge: #1e1a16;
+      --ink: #241c14;
+      --box-bg: #fcfaf4;
+      --box-border: #5c4d38;
+      --btn-bg: #f3efe4;
+      --btn-hover: #e7dec8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #141210;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      justify-content: center;
+      padding: 0 12px;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      max-width: 540px;
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(255, 248, 220, 0.45), transparent 55%),
+        radial-gradient(circle at 80% 35%, rgba(145, 118, 68, 0.22), transparent 60%),
+        linear-gradient(180deg, var(--parchment-light) 0%, var(--parchment-mid) 72%, var(--parchment-dark) 92%, #4a3b28 97%, var(--charred-edge) 100%);
+      padding: 28px 26px 46px;
+      box-shadow:
+        inset 0 0 38px rgba(92, 67, 32, 0.35),
+        0 10px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      color: #1d160f;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      font-size: 1.06rem;
+      line-height: 1.48;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-size: 3.15rem;
+      line-height: 0.85;
+      padding-top: 4px;
+      padding-right: 7px;
+      padding-bottom: 2px;
+      font-weight: 500;
+      color: #1d160f;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-style: italic;
+      font-size: 1.08rem;
+      margin-bottom: 5px;
+      color: #241b12;
+    }
+
+    textarea {
+      width: 100%;
+      height: 122px;
+      resize: vertical;
+      background-color: var(--box-bg);
+      border: 1px solid var(--box-border);
+      border-radius: 2px;
+      padding: 8px 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: var(--ink);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    textarea:focus {
+      outline: 2px solid rgba(92, 77, 56, 0.45);
+      outline-offset: 1px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0 16px;
+    }
+
+    #translateBtn {
+      background: linear-gradient(180deg, #faf7f0 0%, var(--btn-bg) 100%);
+      border: 1px solid #6e6250;
+      border-radius: 3px;
+      padding: 6px 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      color: #1d1711;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    #translateBtn:hover {
+      background: linear-gradient(180deg, #ffffff 0%, var(--btn-hover) 100%);
+    }
+
+    #translateBtn:active {
+      transform: translateY(1px);
+    }
+
+    .update-note {
+      margin: 26px 0 34px;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      color: #241c14;
+    }
+
+    .nav-links {
+      text-align: center;
+      font-size: 1.04rem;
+      line-height: 1.7;
+      margin-bottom: 26px;
+    }
+
+    .nav-links a {
+      color: #1f1811;
+      text-decoration: underline;
+      margin: 0 4px;
+    }
+
+    .credit {
+      text-align: center;
+      font-size: 0.96rem;
+      color: #221a12;
+      margin-bottom: 8px;
+    }
+
+    .credit a {
+      color: #1f1811;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .page-wrapper {
+        padding: 22px 16px 40px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .intro {
+        font-size: 1rem;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-wrapper">
+    <h1>Pirate Captain</h1>
+
+    <p class="intro dropcap">
+      The pirate API is so easy to use that even a pirate could use it (if that pirate knew how to use a computer and write programs).
+    </p>
+
+<h2><i>Pirate Insult API</i></h2>
+
+<p>
+The Pirate Insult API doesn't require any authorization or input. Just call the endpoint and get a text insult as a response.
+</p>
+
+<p><i>Endpoint:</i><br><a href="https://pirate.monkeyness.com/api/insult">https://pirate.monkeyness.com/api/insult</a></p>
+
+<p>Try it! Just open that URL in a browser and you will get back a different insult each time.</p>
+
+<p>Here is an example using curl from the commandline.</p>
+
+<textarea readonly>$ curl https://pirate.monkeyness.com/api/insult 'Tis good ye're here. Ye'll scare away the rats, ye bloody, pox-faced codfish! ... Gangway!</textarea>
+
+<p><i>Coming soon:</i> Options to control the elements of the insult.</p>
+
+<h2>Pirate Translator API</h2>
+
+<p>The Pirate Translator API doesn't require any authorization, but you do need to tell it what you want translated. Call the endpoint with the "english" argument and get the translated message as a text response.</p>
+
+<p><i>Endpoint:</i><br><a href="https://pirate.monkeyness.com/api/insult">https://pirate.monkeyness.com/api/insult</a></p>
+
+<p>Go ahead! Open that URL in a browser and you will get back the pirate translation. You can get it to translate things other than "hello" by putting some other text in there. If you are calling the URL directly, be sure to URL encode what you want to translate.</p>
+
+   <p>Here is an example using curl from the commandline.</p>
+
+<textarea readonly>$ curl 'https://pirate.monkeyness.com/api/translate?english=What%20is%20an%20API?'
+Wha' be an API?</textarea>
+
+<p><i>Coming soon:</i> Options to adjust the translation.</p>
+
+    <nav class="nav-links" aria-label="Site navigation">
+      <div>
+        <a href="index.html">[Home]</a>
+        <a href="insult.html">[Insult]</a>
+        <a href="translate.html">[Translate]</a>
+        <a href="#api">[API]</a>
+      </div>
+      <div>
+        <a href="#store">[Store]</a>
+        <a href="other.html">[Other]</a>
+        <a href="about.html">[About]</a>
+      </div>
+    </nav>
+
+    <footer class="credit">
+      Pirate Captain Translator &mdash; <a href="https://dustinhale14-max.github.io/pirate-captain/">Sail Home</a>
+    </footer>
+  </main>
+</body>
+</html>
